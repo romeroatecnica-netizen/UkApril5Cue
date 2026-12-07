@@ -1,0 +1,6 @@
+{
+  "name": "UkApril5Cue — UK Tax Year-End Allowance & 60% Tax Trap Simulator",
+  "description": "100% client-side UK tax year-end (5 April) simulator modeling the 60% Personal Allowance taper trap, ISA allowance, Pension Annual Allowance, and CGT headroom.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
