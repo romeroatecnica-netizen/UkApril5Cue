@@ -1,6 +1,6 @@
 import {LangCode, SUPPORTED_LANGUAGES, TRANSLATIONS} from '../i18n/translations';
 
-export const CANONICAL_ORIGIN = 'https://ukapril5cue.bastelar.com';
+export const CANONICAL_ORIGIN = 'https://bastelar.com/uk/ukapril5cue';
 
 export function getCanonicalUrlForLang(lang: LangCode): string {
   return lang === 'en' ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}/?lang=${lang}`;
@@ -65,8 +65,10 @@ export function syncHeadSeoAndJsonLd(lang: LangCode): void {
     '@graph': [
       {
         '@type': 'WebApplication',
+        '@id': `${canonicalUrl}#webapp`,
         name: 'UkApril5Cue',
         url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
         inLanguage: lang,
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'All',

@@ -360,7 +360,7 @@ const EN_BUNDLE: TranslationBundle = {
       '100% client-side UK tax year-end (5 April) allowance & 60% tax trap simulator modeling estimated taxable income up to 5 April, existing & additional pension contributions, ISA allowance usage, realized capital gains/losses, region/tax band settings, effective marginal tax rate, Personal Allowance recovery, remaining allowances, SVG chart & allowance table, CSV/JSON export, shareable links, and clean A4 printable sheet. Educational tax-planning utility only — HMRC rules, Personal Allowance taper thresholds, pension annual allowance & tapered limits, ISA limits, CGT rates/exemptions, and Scotland vs. rUK income tax bands depend on tax year legislation and personal facts; verify exact figures with a UK chartered accountant or tax advisor. Never enter NINO, UTR, real names, exact addresses, bank details/sort codes, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or AI API calls.',
   },
   footer: {
-    copyright: 'UkApril5Cue · Canonical: ukapril5cue.bastelar.com',
+    copyright: 'UkApril5Cue · Canonical: https://bastelar.com/uk/ukapril5cue/',
     privacyNote: '100% Client-Side · Zero Server Uploads · Educational Simulator',
   },
 };
@@ -539,7 +539,7 @@ const ES_BUNDLE: TranslationBundle = {
     disclaimerText: EN_BUNDLE.editorial.disclaimerText,
   },
   footer: {
-    copyright: 'UkApril5Cue · Dominio canónico: ukapril5cue.bastelar.com',
+    copyright: 'UkApril5Cue · URL canónica: https://bastelar.com/uk/ukapril5cue/',
     privacyNote: '100 % en Navegador · Sin Subidas al Servidor · Uso Educativo',
   },
 };
