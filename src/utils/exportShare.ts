@@ -1,4 +1,5 @@
-import {LangCode, TranslationBundle} from '../i18n/translations';
+import {TranslationBundle} from '../i18n/translations';
+import {CANONICAL_URL} from './seo';
 import {sanitizeInputs, UkApril5Inputs, UkApril5Results} from './ukApril5Engine';
 
 export const STORAGE_KEY_INPUTS = 'ukapril5cue_state_v1';
@@ -78,16 +79,8 @@ export function saveInputsLocally(inputs: UkApril5Inputs): void {
   }
 }
 
-export function buildShareUrl(inputs: UkApril5Inputs, lang: LangCode): string {
-  if (typeof window === 'undefined') return encodeInputsToHash(inputs);
-  const url = new URL(window.location.href);
-  if (lang === 'en') {
-    url.searchParams.delete('lang');
-  } else {
-    url.searchParams.set('lang', lang);
-  }
-  url.hash = encodeInputsToHash(inputs);
-  return url.toString();
+export function buildShareUrl(inputs: UkApril5Inputs): string {
+  return `${CANONICAL_URL}${encodeInputsToHash(inputs)}`;
 }
 
 export function buildWhatsappShareUrl(

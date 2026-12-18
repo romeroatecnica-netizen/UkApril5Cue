@@ -41,6 +41,7 @@ export interface TranslationBundle {
     description: string;
   };
   nav: {
+    backToCatalog: string;
     simulator: string;
     chartAndBands: string;
     guide: string;
@@ -171,6 +172,10 @@ export interface TranslationBundle {
     sec2Body1: string;
     sec2Sub2: string;
     sec2Body2: string;
+    stepsTitle: string;
+    steps: string[];
+    examplesTitle: string;
+    examples: Array<{title: string; body: string}>;
     sec3Title: string;
     sec3Sub1: string;
     sec3Body1: string;
@@ -179,9 +184,40 @@ export interface TranslationBundle {
     disclaimerTitle: string;
     disclaimerText: string;
   };
+  related: {
+    title: string;
+    subtitle: string;
+    viewCatalog: string;
+    openLabel: string;
+    items: Array<{name: string; description: string; href: string}>;
+  };
+  legal: {
+    trustSectionLabel: string;
+    aboutTitle: string;
+    aboutP1: string;
+    aboutP2: string;
+    aboutMethodNote: string;
+    privacyTitle: string;
+    privacyBody: string;
+    privacyLinkLabel: string;
+    cookiesTitle: string;
+    cookiesBody: string;
+    legalNoticeTitle: string;
+    legalNoticeBody: string;
+    contactTitle: string;
+    contactBody: string;
+    bannerEssentialOnly: string;
+    bannerAccept: string;
+  };
   footer: {
     copyright: string;
     privacyNote: string;
+    catalogLink: string;
+    privacyLink: string;
+    cookiesLink: string;
+    legalNoticeLink: string;
+    contactLink: string;
+    aboutLink: string;
   };
 }
 
@@ -189,9 +225,10 @@ const EN_BUNDLE: TranslationBundle = {
   meta: {
     title: 'UkApril5Cue — UK Tax Year-End 5 April & 60% Tax Trap Simulator',
     description:
-      'Client-side UK 5 April tax year-end calculator for the 60% Personal Allowance taper trap, ISA allowance, Pension Annual Allowance, and CGT headroom.',
+      'Client-side UK 5 April tax year-end simulator and decision guide for the 60% Personal Allowance taper trap, ISA allowance, Pension Annual Allowance, and CGT headroom.',
   },
   nav: {
+    backToCatalog: '← All tools · bastelar.com',
     simulator: 'Simulator',
     chartAndBands: 'Charts & Bands',
     guide: 'Tax Guide',
@@ -328,6 +365,24 @@ const EN_BUNDLE: TranslationBundle = {
     sec2Sub2: 'Tracking Pension Annual Allowance & Regional Tax Bands',
     sec2Body2:
       'The standard Pension Annual Allowance is £60,000 gross across personal, employer, and tax-relief contributions (subject to sufficient UK relevant earnings and potential Tapered Annual Allowance at very high incomes or the Money Purchase Annual Allowance). Because Scottish Income Tax uses six bands up to 48%, switching the region selector accurately models both rUK and Scottish marginal profiles.',
+    stepsTitle: 'Step-by-Step Guide Before 5 April',
+    steps: [
+      '1. Select England, Wales & NI or Scotland so the simulator applies the statutory income tax bands for your jurisdiction.',
+      '2. Enter your estimated Adjusted Net Income up to 5 April along with any gross pension contributions already made during the tax year.',
+      '3. Test an additional gross pension top-up before 5 April to inspect Personal Allowance recovery, the shift in effective marginal rate, and the net out-of-pocket cost.',
+      '4. Add ISA subscriptions used/planned plus realized capital gains and losses to check unused annual headroom before exporting CSV/JSON or printing your A4 summary.',
+    ],
+    examplesTitle: 'Practical UK Year-End Scenarios',
+    examples: [
+      {
+        title: 'Escaping the 60% Taper Zone (rUK · £118,000 Income)',
+        body: 'At £118,000 Adjusted Net Income in England, £9,000 of Personal Allowance is tapered away. A £18,000 gross pension top-up (£14,400 net in a Relief at Source SIPP) brings Adjusted Net Income down to £100,000, restores £9,000 of Personal Allowance, and produces an estimated £10,800 income tax saving—so £18,000 enters the pension at a net cost of £7,200.',
+      },
+      {
+        title: 'Scotland 67.5% Marginal Window & CGT Loss Offset',
+        body: 'In Scotland, the 45% Advanced rate combines with the £1-for-£2 Personal Allowance taper to create a 67.5% effective marginal rate between £100,000 and £125,140. Separately, realizing £3,000 of capital losses against £12,000 of gains reduces the net gain to £9,000 before applying the £3,000 annual CGT exempt amount.',
+      },
+    ],
     sec3Title: 'Reading the Chart, Exporting CSV/JSON & Printing Clean A4 Reports',
     sec3Sub1: 'Zero-Upload Local Storage, Shareable URLs (#uk=...) & Print View',
     sec3Body1:
@@ -352,16 +407,79 @@ const EN_BUNDLE: TranslationBundle = {
       },
       {
         q: 'Is any personal or tax data uploaded to a server?',
-        a: 'No. UkApril5Cue runs 100% locally in your browser without a backend or AI API calls. Never enter NINO, UTR, real names, addresses, or bank details.',
+        a: 'No. UkApril5Cue runs 100% locally in your browser without a backend or remote data collection. Never enter NINO, UTR, real names, addresses, or bank details.',
       },
     ],
     disclaimerTitle: 'Educational Disclaimer & Zero-Upload Privacy Notice',
     disclaimerText:
-      '100% client-side UK tax year-end (5 April) allowance & 60% tax trap simulator modeling estimated taxable income up to 5 April, existing & additional pension contributions, ISA allowance usage, realized capital gains/losses, region/tax band settings, effective marginal tax rate, Personal Allowance recovery, remaining allowances, SVG chart & allowance table, CSV/JSON export, shareable links, and clean A4 printable sheet. Educational tax-planning utility only — HMRC rules, Personal Allowance taper thresholds, pension annual allowance & tapered limits, ISA limits, CGT rates/exemptions, and Scotland vs. rUK income tax bands depend on tax year legislation and personal facts; verify exact figures with a UK chartered accountant or tax advisor. Never enter NINO, UTR, real names, exact addresses, bank details/sort codes, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or AI API calls.',
+      '100% client-side UK tax year-end (5 April) allowance & 60% tax trap simulator modeling estimated taxable income up to 5 April, existing & additional pension contributions, ISA allowance usage, realized capital gains/losses, region/tax band settings, effective marginal tax rate, Personal Allowance recovery, remaining allowances, SVG chart & allowance table, CSV/JSON export, shareable links, and clean A4 printable sheet. Educational tax-planning utility only — HMRC rules, Personal Allowance taper thresholds, pension annual allowance & tapered limits, ISA limits, CGT rates/exemptions, and Scotland vs. rUK income tax bands depend on tax year legislation and personal facts; verify exact figures with a UK chartered accountant or tax advisor. Never enter NINO, UTR, real names, exact addresses, bank details/sort codes, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend.',
+  },
+  related: {
+    title: 'Related UK Tools on bastelar.com',
+    subtitle: 'Complementary UK tax and personal finance simulators from the bastelar.com catalog.',
+    viewCatalog: 'Explore full catalog →',
+    openLabel: 'Open tool',
+    items: [
+      {
+        name: 'UkCapGainsCue',
+        description:
+          'UK Capital Gains Tax, Private Residence Relief (PRR), and disposal timing simulator across tax years.',
+        href: 'https://bastelar.com/uk/ukcapgainscue/',
+      },
+      {
+        name: 'UkHicbcCue',
+        description:
+          'UK Child Benefit, High Income Child Benefit Charge (£60k–£80k), and pension Adjusted Net Income planner.',
+        href: 'https://bastelar.com/uk/ukhicbccue/',
+      },
+      {
+        name: 'UkPayeVsContractorCue',
+        description:
+          'PAYE vs. Contractor and IR35 total employment cost comparator with UK Employer National Insurance modeling.',
+        href: 'https://bastelar.com/uk/ukpayevscontractorcue/',
+      },
+      {
+        name: 'UkPropertyTaxCue',
+        description:
+          'UK property transaction tax guide and simulator covering SDLT (England & NI), LBTT (Scotland), and LTT (Wales).',
+        href: 'https://bastelar.com/uk/ukpropertytaxcue/',
+      },
+    ],
+  },
+  legal: {
+    trustSectionLabel: 'About, Privacy & Legal Information',
+    aboutTitle: 'About bastelar.com & Methodology',
+    aboutP1:
+      'bastelar.com builds practical, deterministic decision guides and financial simulators focused on real statutory thresholds, allowances, and tax-year cutoffs across the UK, Europe, and international personal finance.',
+    aboutP2:
+      'Every simulator in the catalog is reviewed against published statutory band structures and designed to run locally in your browser so you can compare scenarios quickly without creating an account or uploading private financial documents.',
+    aboutMethodNote:
+      'Methodological note: Figures are illustrative and educational only, executed 100% locally in your browser. They do not constitute regulated tax, pension, or legal advice; always verify final submissions with HMRC or a qualified UK chartered accountant.',
+    privacyTitle: 'Privacy Policy (Local Browser Execution)',
+    privacyBody:
+      'UkApril5Cue runs entirely on your device with no server-side database, no active advertising scripts, and no third-party advertising cookies. Scenarios and notes stay inside your browser unless you explicitly export or share them.',
+    privacyLinkLabel: 'Read full Privacy Policy on bastelar.com',
+    cookiesTitle: 'Cookies & Local Storage',
+    cookiesBody:
+      'This tool uses strictly technical browser localStorage solely to remember your selected language and your local scenario inputs between visits. No advertising or cross-site tracking cookies are active.',
+    legalNoticeTitle: 'Legal Notice',
+    legalNoticeBody:
+      'Published under the bastelar.com web catalog. Editorial and technical responsibility: bastelar.com (contact: contacto@bastelar.com). Content is provided for general informational and educational purposes without binding advisory liability.',
+    contactTitle: 'Contact & Privacy Rights',
+    contactBody:
+      'For technical support, content corrections, suggestions, or privacy inquiries regarding bastelar.com, reach us directly by email:',
+    bannerEssentialOnly: 'Essential only',
+    bannerAccept: 'Accept',
   },
   footer: {
-    copyright: 'UkApril5Cue · Canonical: https://bastelar.com/uk/ukapril5cue/',
+    copyright: 'UkApril5Cue · bastelar.com',
     privacyNote: '100% Client-Side · Zero Server Uploads · Educational Simulator',
+    catalogLink: 'bastelar.com Catalog',
+    privacyLink: 'Privacy Policy',
+    cookiesLink: 'Cookies & Local Storage',
+    legalNoticeLink: 'Legal Notice',
+    contactLink: 'Contact',
+    aboutLink: 'About Us',
   },
 };
 
@@ -372,6 +490,7 @@ const ES_BUNDLE: TranslationBundle = {
       'Simulador 100 % local del cierre fiscal UK (5 de abril): trampa del 60 % en Personal Allowance, cupo ISA, Pension Annual Allowance y exención CGT.',
   },
   nav: {
+    backToCatalog: '← Catálogo · bastelar.com',
     simulator: 'Simulador',
     chartAndBands: 'Gráficos y Tramos',
     guide: 'Guía Fiscal',
@@ -508,6 +627,24 @@ const ES_BUNDLE: TranslationBundle = {
     sec2Sub2: 'Control del Pension Annual Allowance y Tramos de Escocia vs. rUK',
     sec2Body2:
       'El límite general de Pension Annual Allowance es de £60,000 brutos anuales (sujeto a ingresos computables y posible reducción Tapered o MPAA). En Escocia existen seis tramos progresivos hasta el 48 %, por lo que seleccionar la región adecuada permite estimar con rigor el ahorro marginal real.',
+    stepsTitle: 'Recorrido Práctico Paso a Paso Antes del 5 de Abril',
+    steps: [
+      '1. Selecciona Inglaterra, Gales e Irlanda del Norte o Escocia para aplicar la escala de tramos vigente en tu jurisdicción.',
+      '2. Introduce tus ingresos netos ajustados estimados hasta el 5 de abril junto con las aportaciones brutas a pensión ya realizadas.',
+      '3. Simula una aportación bruta adicional a pensión antes del 5 de abril para comprobar la recuperación del Personal Allowance, el descenso del tipo marginal efectivo y el coste neto real.',
+      '4. Revisa el uso del cupo ISA y las plusvalías/minusvalías de CGT para auditar tu margen libre antes de exportar a CSV/JSON o imprimir tu hoja A4.',
+    ],
+    examplesTitle: 'Ejemplos Prácticos de Cierre Fiscal en Reino Unido',
+    examples: [
+      {
+        title: 'Salida de la franja del 60 % (rUK · £118,000 de ingresos)',
+        body: 'Con £118,000 de Adjusted Net Income en Inglaterra, se pierden £9,000 de Personal Allowance. Una aportación bruta adicional de £18,000 (£14,400 netos en un SIPP con Relief at Source) reduce la base ajustada a £100,000, recupera íntegramente esos £9,000 y genera un ahorro fiscal estimado de £10,800 (coste neto real de £7,200).',
+      },
+      {
+        title: 'Franja del 67,5 % en Escocia y compensación de pérdidas CGT',
+        body: 'En Escocia, el tipo avanzado del 45 % combinado con el taper £1 por cada £2 eleva el marginal efectivo al 67,5 % entre £100,000 y £125,140. Por otro lado, realizar £3,000 de minusvalías frente a £12,000 de plusvalías reduce la ganancia neta a £9,000 antes de aplicar la exención anual CGT de £3,000.',
+      },
+    ],
     sec3Title: 'Lectura del Gráfico, Exportación CSV/JSON e Impresión A4 Privada',
     sec3Sub1: 'Guardado automático localStorage, enlaces #uk=... y hoja A4 sin menús',
     sec3Body1:
@@ -532,33 +669,103 @@ const ES_BUNDLE: TranslationBundle = {
       },
       {
         q: '¿Se envía algún dato a servidores externos?',
-        a: 'No. Todo el cálculo, almacenamiento y exportación ocurre en tu navegador sin servidor propio ni APIs de IA. Nunca introduzcas NINO, UTR, nombres reales o datos bancarios.',
+        a: 'No. Todo el cálculo, almacenamiento y exportación ocurre en tu navegador sin servidor propio. Nunca introduzcas NINO, UTR, nombres reales o datos bancarios.',
       },
     ],
     disclaimerTitle: 'Aviso Educativo y Privacidad Local (Sin Subida de Datos)',
     disclaimerText: EN_BUNDLE.editorial.disclaimerText,
   },
+  related: {
+    title: 'Herramientas Relacionadas de Reino Unido en bastelar.com',
+    subtitle: 'Simuladores y guías prácticas complementarias de fiscalidad británica del catálogo bastelar.com.',
+    viewCatalog: 'Ver catálogo completo →',
+    openLabel: 'Abrir herramienta',
+    items: [
+      {
+        name: 'UkCapGainsCue',
+        description:
+          'Simulador de Capital Gains Tax en Reino Unido, exención PRR y planificación temporal de ventas entre ejercicios.',
+        href: 'https://bastelar.com/uk/ukcapgainscue/',
+      },
+      {
+        name: 'UkHicbcCue',
+        description:
+          'Guía práctica de Child Benefit, cargo HICBC (£60k–£80k) y optimización del Adjusted Net Income vía pensión.',
+        href: 'https://bastelar.com/uk/ukhicbccue/',
+      },
+      {
+        name: 'UkPayeVsContractorCue',
+        description:
+          'Comparador de coste total PAYE frente a contratista e IR35 para empleadores en Reino Unido con National Insurance.',
+        href: 'https://bastelar.com/uk/ukpayevscontractorcue/',
+      },
+      {
+        name: 'UkPropertyTaxCue',
+        description:
+          'Simulador de impuestos en compraventa inmobiliaria en Reino Unido: SDLT (Inglaterra e Irlanda del Norte), LBTT (Escocia) y LTT (Gales).',
+        href: 'https://bastelar.com/uk/ukpropertytaxcue/',
+      },
+    ],
+  },
+  legal: {
+    trustSectionLabel: 'Sobre nosotros, Privacidad y Aviso Legal',
+    aboutTitle: 'Sobre bastelar.com y Metodología',
+    aboutP1:
+      'bastelar.com desarrolla guías prácticas, comparadores y simuladores deterministas enfocados en umbrales fiscales, asignaciones anuales y fechas de cierre reales en Reino Unido, Europa y finanzas personales.',
+    aboutP2:
+      'Cada herramienta del catálogo se revisa frente a las escalas y parámetros normativos publicados y funciona de forma local en tu navegador para comparar escenarios con rapidez, sin cuentas ni subida de documentos privados.',
+    aboutMethodNote:
+      'Nota metodológica: Los resultados tienen carácter estrictamente orientativo y educativo, con ejecución 100 % local en el navegador. No sustituyen el asesoramiento fiscal o legal vinculante; verifica siempre las cifras finales ante HMRC o con un asesor colegiado en Reino Unido.',
+    privacyTitle: 'Política de Privacidad (Funcionamiento Local)',
+    privacyBody:
+      'UkApril5Cue funciona íntegramente en tu navegador sin servidor de base de datos, sin scripts publicitarios activos ni cookies de terceros. Tus escenarios y notas permanecen en tu dispositivo salvo que los exportes o compartas.',
+    privacyLinkLabel: 'Consultar Política de Privacidad en bastelar.com',
+    cookiesTitle: 'Política de Cookies y Almacenamiento Local',
+    cookiesBody:
+      'Esta aplicación emplea únicamente almacenamiento local técnico (localStorage) para recordar tu idioma preferido y tus datos del escenario entre visitas. No hay cookies publicitarias ni rastreadores de terceros activos.',
+    legalNoticeTitle: 'Aviso Legal',
+    legalNoticeBody:
+      'Herramienta perteneciente al catálogo web bastelar.com. Responsable editorial y técnico: bastelar.com (contacto: contacto@bastelar.com). Uso informativo y educativo sin responsabilidad por asesoramiento profesional vinculante.',
+    contactTitle: 'Contacto y Derechos de Privacidad',
+    contactBody:
+      'Para soporte técnico, sugerencias de mejora, correcciones o ejercicio de derechos de privacidad relacionados con bastelar.com, escríbenos a:',
+    bannerEssentialOnly: 'Solo esenciales',
+    bannerAccept: 'Aceptar',
+  },
   footer: {
-    copyright: 'UkApril5Cue · URL canónica: https://bastelar.com/uk/ukapril5cue/',
-    privacyNote: '100 % en Navegador · Sin Subidas al Servidor · Uso Educativo',
+    copyright: 'UkApril5Cue · bastelar.com',
+    privacyNote: '100 % en Navegador · Sin Subidas al Servidor · Simulador Educativo',
+    catalogLink: 'Catálogo bastelar.com',
+    privacyLink: 'Política de Privacidad',
+    cookiesLink: 'Cookies y Almacenamiento Local',
+    legalNoticeLink: 'Aviso Legal',
+    contactLink: 'Contacto',
+    aboutLink: 'Sobre nosotros',
   },
 };
 
 function makeLocalizedBundle(
-  overrides: Omit<Partial<TranslationBundle>, 'inputs' | 'kpis' | 'actions' | 'editorial'> & {
+  overrides: Omit<
+    Partial<TranslationBundle>,
+    'nav' | 'inputs' | 'kpis' | 'actions' | 'editorial' | 'related' | 'legal' | 'footer'
+  > & {
     meta: TranslationBundle['meta'];
-    nav: TranslationBundle['nav'];
+    nav: Partial<TranslationBundle['nav']>;
     hero: TranslationBundle['hero'];
     presets: TranslationBundle['presets'];
     inputs: Partial<TranslationBundle['inputs']>;
     kpis: Partial<TranslationBundle['kpis']>;
     actions: Partial<TranslationBundle['actions']>;
     editorial: Partial<TranslationBundle['editorial']>;
+    related?: Partial<TranslationBundle['related']>;
+    legal?: Partial<TranslationBundle['legal']>;
+    footer?: Partial<TranslationBundle['footer']>;
   },
 ): TranslationBundle {
   return {
     ...EN_BUNDLE,
     ...overrides,
+    nav: {...EN_BUNDLE.nav, ...overrides.nav},
     inputs: {...EN_BUNDLE.inputs, ...overrides.inputs},
     kpis: {...EN_BUNDLE.kpis, ...overrides.kpis},
     charts: {...EN_BUNDLE.charts, ...(overrides.charts || {})},
@@ -566,6 +773,8 @@ function makeLocalizedBundle(
     actions: {...EN_BUNDLE.actions, ...overrides.actions},
     print: {...EN_BUNDLE.print, ...(overrides.print || {})},
     editorial: {...EN_BUNDLE.editorial, ...overrides.editorial},
+    related: {...EN_BUNDLE.related, ...(overrides.related || {})},
+    legal: {...EN_BUNDLE.legal, ...(overrides.legal || {})},
     footer: {...EN_BUNDLE.footer, ...(overrides.footer || {})},
   };
 }
@@ -651,6 +860,7 @@ const DE_BUNDLE = makeLocalizedBundle({
       'Clientseitiger UK-Steuersimulator zum 5. April: 60-%-Personal-Allowance-Taper, ISA-Freibetrag, Pension Annual Allowance und CGT-Restbudget.',
   },
   nav: {
+    backToCatalog: '← Übersicht · bastelar.com',
     simulator: 'Simulator',
     chartAndBands: 'Grafik & Tarife',
     guide: 'Steuerleitfaden',
@@ -864,7 +1074,7 @@ const HI_BUNDLE = makeLocalizedBundle({
   meta: {
     title: 'UkApril5Cue — UK 5 अप्रैल टैक्स वर्ष समाप्ति और 60% टैक्स ट्रैप सिम्युलेटर',
     description:
-      'UK 5 अप्रैल टैक्स ईयर-एंड कैलकुलेटर: 60% Personal Allowance टेपर ट्रैप, ISA सीमा, पेंशन वार्षिक भत्ता और CGT छूट की 100% लोकल गणना।',
+      'UK 5 अप्रैल टैक्स ईयर-एंड सिम्युलेटर: 60% Personal Allowance टेपर ट्रैप, ISA सीमा, पेंशन वार्षिक भत्ता और CGT छूट का 100% लोकल विश्लेषण।',
   },
   nav: {
     simulator: 'सिम्युलेटर',
@@ -1169,17 +1379,13 @@ export function isSupportedLang(value: string | null | undefined): value is Lang
 export function detectInitialLanguage(storageKey: string): LangCode {
   if (typeof window === 'undefined') return 'en';
   try {
-    const params = new URLSearchParams(window.location.search);
-    const urlLang = params.get('lang')?.toLowerCase();
-    if (isSupportedLang(urlLang)) return urlLang;
-
     const saved = window.localStorage.getItem(storageKey)?.toLowerCase();
     if (isSupportedLang(saved)) return saved;
 
     const nav = window.navigator.language?.slice(0, 2).toLowerCase();
     if (isSupportedLang(nav)) return nav;
   } catch {
-    // ignore storage/URL access errors
+    // ignore storage errors
   }
   return 'en';
 }

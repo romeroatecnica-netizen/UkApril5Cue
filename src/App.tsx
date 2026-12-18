@@ -12,8 +12,10 @@ import {
   ShieldCheck,
   Upload,
 } from 'lucide-react';
+import {ConditionalPrivacyBanner} from './components/ConditionalPrivacyBanner';
 import {EditorialGuide} from './components/EditorialGuide';
 import {MarginalRateChart} from './components/MarginalRateChart';
+import {RelatedAndTrustSection} from './components/RelatedAndTrustSection';
 import {UkApril5CueSvg} from './components/UkApril5CueSvg';
 import {
   detectInitialLanguage,
@@ -35,7 +37,7 @@ import {
   saveInputsLocally,
   STORAGE_KEY_LANG,
 } from './utils/exportShare';
-import {syncHeadSeoAndJsonLd} from './utils/seo';
+import {CONTACT_EMAIL, MATRIX_URL, PRIVACY_URL, syncHeadSeoAndJsonLd} from './utils/seo';
 import {
   calculateUkApril5,
   DEFAULT_UK_APRIL5_INPUTS,
@@ -113,18 +115,11 @@ export default function App() {
 
   const bundle = TRANSLATIONS[lang];
 
-  // Sync language, dir (ltr/rtl), localStorage, URL query param, and dynamic SEO / JSON-LD
+  // Sync language, dir (ltr/rtl), localStorage, and dynamic SEO / JSON-LD while keeping canonical URL fixed
   useEffect(() => {
     syncHeadSeoAndJsonLd(lang);
     try {
       window.localStorage.setItem(STORAGE_KEY_LANG, lang);
-      const url = new URL(window.location.href);
-      if (lang === 'en') {
-        url.searchParams.delete('lang');
-      } else {
-        url.searchParams.set('lang', lang);
-      }
-      window.history.replaceState(null, '', url.toString());
     } catch {
       // ignore
     }
@@ -163,13 +158,12 @@ export default function App() {
   };
 
   const handleCopyShareLink = async () => {
-    const url = buildShareUrl(inputs, lang);
+    const url = buildShareUrl(inputs);
     try {
       await navigator.clipboard.writeText(url);
       setCopiedLink(true);
       window.setTimeout(() => setCopiedLink(false), 2400);
     } catch {
-      window.history.replaceState(null, '', url);
       setCopiedLink(true);
       window.setTimeout(() => setCopiedLink(false), 2400);
     }
@@ -199,7 +193,7 @@ export default function App() {
     }
   };
 
-  const shareUrl = useMemo(() => buildShareUrl(inputs, lang), [inputs, lang]);
+  const shareUrl = useMemo(() => buildShareUrl(inputs), [inputs]);
   const whatsappUrl = useMemo(
     () => buildWhatsappShareUrl(inputs, results, bundle, shareUrl),
     [inputs, results, bundle, shareUrl],
@@ -211,16 +205,27 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
-      {/* Top Bar Contract: 3 clean zones separated by gap-8 */}
+      {/* Top Bar: Direct bastelar.com catalog link + brand + clean navigation + language/print */}
       <header className="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
-          {/* Zone 1: Single-line brand wordmark */}
-          <a
-            href="#simulator"
-            className="text-lg font-bold tracking-tight text-[#1E40AF] whitespace-nowrap shrink-0"
-          >
-            UkApril5Cue
-          </a>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-8">
+          {/* Zone 1: Brand & direct return link to bastelar.com (visible on desktop & mobile) */}
+          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 shrink-0">
+            <a
+              href={MATRIX_URL}
+              className="text-xs font-semibold text-slate-600 hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            >
+              {bundle.nav.backToCatalog}
+            </a>
+            <span aria-hidden="true" className="text-slate-300 select-none">
+              /
+            </span>
+            <a
+              href="#simulator"
+              className="text-base sm:text-lg font-bold tracking-tight text-[#1E40AF] whitespace-nowrap shrink-0"
+            >
+              UkApril5Cue
+            </a>
+          </div>
 
           {/* Zone 2: Concise single-line navigation links */}
           <nav
@@ -945,14 +950,63 @@ export default function App() {
 
         {/* Full Editorial SEO Guide & FAQ */}
         <EditorialGuide bundle={bundle} />
+
+        {/* Related UK Tools + About, Privacy, Cookies, Legal Notice & Contact (visible in initial DOM) */}
+        <RelatedAndTrustSection bundle={bundle} />
       </main>
 
       <footer className="no-print mt-12 border-t border-slate-200 bg-white">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
-          <span>{bundle.footer.copyright}</span>
-          <span>{bundle.footer.privacyNote}</span>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 space-y-4">
+          <nav
+            aria-label="Footer Legal & Catalog Links"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600"
+          >
+            <a
+              href={MATRIX_URL}
+              className="font-semibold text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            >
+              {bundle.footer.catalogLink}
+            </a>
+            <a
+              href={PRIVACY_URL}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            >
+              {bundle.footer.privacyLink}
+            </a>
+            <a
+              href="#cookies-storage"
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            >
+              {bundle.footer.cookiesLink}
+            </a>
+            <a
+              href="#legal-notice"
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            >
+              {bundle.footer.legalNoticeLink}
+            </a>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            >
+              {bundle.footer.contactLink} ({CONTACT_EMAIL})
+            </a>
+            <a
+              href="#about"
+              className="hover:text-[#1E40AF] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+            >
+              {bundle.footer.aboutLink}
+            </a>
+          </nav>
+
+          <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
+            <span>{bundle.footer.copyright}</span>
+            <span>{bundle.footer.privacyNote}</span>
+          </div>
         </div>
       </footer>
+
+      <ConditionalPrivacyBanner bundle={bundle} />
     </div>
   );
 }
